@@ -18,7 +18,7 @@ module MinitestRerun
       test_id = generate_test_id(result)
       failure_info = {
         "id" => test_id,
-        "class" => result.class.name,
+        "class" => result.klass,
         "method" => result.name,
         "file" => extract_test_file(result),
         "line" => extract_test_line(result),
@@ -73,7 +73,7 @@ module MinitestRerun
       stale = @failures.size - valid.size
 
       summary = "#{valid.size} failure(s)"
-      summary += " (#{stale} stale)" if stale > 0
+      summary += " (#{stale} stale)" if stale.positive?
       summary
     end
 
@@ -101,7 +101,7 @@ module MinitestRerun
     end
 
     def generate_test_id(result)
-      content = "#{result.class}##{result.name}"
+      content = "#{result.klass}##{result.name}"
       location = extract_test_location(result)
       Digest::SHA256.hexdigest("#{content}@#{location}")[0..16]
     end
@@ -131,17 +131,16 @@ module MinitestRerun
       return nil unless result.respond_to?(:backtrace) && result.backtrace
 
       test_line = result.backtrace.find { |line| line.include?("_test.rb") }
-      test_line&.split(":in").first
+      test_line&.split(":in")&.first
     end
 
     def extract_failure_message(result)
-      case result
-      when Minitest::Failure
-        result.message
-      when Minitest::UnexpectedError
-        "#{result.error.class}: #{result.error.message}"
+      if result.failure&.message
+        result.failure.message
+      elsif result.failures.any?
+        result.failures.first.message
       else
-        result.to_s
+        "Test failed"
       end
     end
 
@@ -157,9 +156,9 @@ module MinitestRerun
       return nil unless path
 
       # Handle Windows paths and normalize
-      normalized = path.tr('\\', '/')
+      normalized = path.tr("\\", "/")
       normalized = normalized.sub(%r{^/cygdrive/(\w)}, '\1:')
-      
+
       # Convert to relative path if possible
       begin
         Pathname.new(normalized).relative_path_from(Pathname.pwd).to_s
@@ -170,10 +169,10 @@ module MinitestRerun
 
     def write_failures_atomically(failures_data)
       temp_file = "#{@failure_file_path}.tmp"
-      
+
       File.write(temp_file, JSON.pretty_generate(failures_data))
       File.rename(temp_file, @failure_file_path)
-    rescue => e
+    rescue StandardError => e
       FileUtils.rm_f(temp_file)
       raise e
     end

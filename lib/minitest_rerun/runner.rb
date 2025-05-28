@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "English"
 require "open3"
 
 module MinitestRerun
@@ -14,7 +15,7 @@ module MinitestRerun
     def run_tests(pattern = nil, options = {})
       test_pattern = pattern || @config.pattern
       files = expand_test_pattern(test_pattern)
-      
+
       return false if files.empty?
 
       command = build_test_command(files, options)
@@ -28,7 +29,7 @@ module MinitestRerun
       end
 
       puts colorize("Rerunning #{@failure_tracker.failure_count} failed test(s)...", :cyan)
-      
+
       failed_files = @failure_tracker.failed_test_files
       return false if failed_files.empty?
 
@@ -44,7 +45,7 @@ module MinitestRerun
 
       puts colorize("Failed tests (#{@failure_tracker.failure_count}):", :yellow)
       puts
-      
+
       @failure_tracker.failed_test_methods.each do |method|
         puts colorize("  • #{method}", :red)
       end
@@ -58,7 +59,7 @@ module MinitestRerun
     def show_config
       puts colorize("MinitestRerun Configuration:", :cyan)
       puts
-      
+
       config_items = [
         ["Track failures", @config.track_failures],
         ["Failure file", @config.failure_file],
@@ -91,35 +92,27 @@ module MinitestRerun
 
     def build_test_command(files, options = {})
       cmd = ["ruby"]
-      
+
       # Add minitest plugin argument
       cmd << "-Ilib:test"
-      
+
       # Add require statements
       cmd << "-r" << "minitest/autorun"
-      
-      if options[:rerun_failed] || options[:rerun_record]
-        cmd << "-r" << "minitest/rerun_plugin"
-      end
+
+      cmd << "-r" << "minitest/rerun_plugin" if options[:rerun_failed] || options[:rerun_record]
 
       # Add minitest options
       minitest_args = []
-      
-      if options[:rerun_failed]
-        minitest_args << "--rerun-failed"
-      end
-      
-      if options[:rerun_record] || @config.track_failures
-        minitest_args << "--rerun-record"
-      end
-      
-      if options[:verbose] || @config.verbose
-        minitest_args << "--verbose"
-      end
+
+      minitest_args << "--rerun-failed" if options[:rerun_failed]
+
+      minitest_args << "--rerun-record" if options[:rerun_record] || @config.track_failures
+
+      minitest_args << "--verbose" if options[:verbose] || @config.verbose
 
       # Add files to test
       cmd.concat(files)
-      
+
       # Add minitest arguments after --
       unless minitest_args.empty?
         cmd << "--"
@@ -133,7 +126,7 @@ module MinitestRerun
       puts colorize("Running: #{command.join(' ')}", :blue) if @config.verbose
 
       system(*command)
-      exit_code = $?.exitstatus
+      exit_code = $CHILD_STATUS.exitstatus
 
       case exit_code
       when 0

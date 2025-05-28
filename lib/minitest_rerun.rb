@@ -9,9 +9,9 @@ require_relative "minitest_rerun/cli"
 
 module MinitestRerun
   class Error < StandardError; end
-  
+
   extend Configuration
-  
+
   # Load Rails integration if Rails is available
   begin
     require "rails"

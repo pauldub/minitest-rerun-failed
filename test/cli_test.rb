@@ -64,12 +64,12 @@ class CLITest < Minitest::Test
   def capture_io
     original_stdout = $stdout
     original_stderr = $stderr
-    
+
     $stdout = StringIO.new
     $stderr = StringIO.new
-    
+
     yield
-    
+
     [$stdout.string, $stderr.string]
   ensure
     $stdout = original_stdout

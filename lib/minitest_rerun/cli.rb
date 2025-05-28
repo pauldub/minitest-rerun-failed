@@ -15,12 +15,12 @@ module MinitestRerun
     method_option :record, type: :boolean, default: true, desc: "Record test failures"
     def exec(pattern = nil)
       runner = Runner.new
-      
+
       options_hash = {
         verbose: options[:verbose],
         rerun_record: options[:record]
       }
-      
+
       success = runner.run_tests(pattern, options_hash)
       exit(success ? 0 : 1)
     end
@@ -29,11 +29,11 @@ module MinitestRerun
     method_option :verbose, type: :boolean, default: false, desc: "Verbose output"
     def rerun
       runner = Runner.new
-      
+
       options_hash = {
         verbose: options[:verbose]
       }
-      
+
       success = runner.rerun_failed_tests(options_hash)
       exit(success ? 0 : 1)
     end

@@ -131,7 +131,7 @@ class FailureTrackerTest < Minitest::Test
     }
 
     File.write("test_failures.json", JSON.pretty_generate(failure_data))
-    
+
     tracker = MinitestRerun::FailureTracker.new("test_failures.json")
     refute tracker.has_failures?
   end

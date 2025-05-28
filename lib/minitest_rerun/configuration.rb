@@ -86,7 +86,7 @@ module MinitestRerun
 
           config_key = key.sub("MINITEST_RERUN_", "").downcase
           setter = "#{config_key}="
-          
+
           if respond_to?(setter)
             parsed_value = parse_env_value(value)
             send(setter, parsed_value)
