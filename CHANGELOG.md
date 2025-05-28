@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for Ruby 2.7+ and Rails 6.0+
 
 ### CLI Commands
-- `minitest-rerun run` - Run tests with failure tracking
+- `minitest-rerun exec` - Run tests with failure tracking
 - `minitest-rerun rerun` - Rerun only failed tests
 - `minitest-rerun failed` - List currently failing tests
 - `minitest-rerun clear` - Clear failure history
