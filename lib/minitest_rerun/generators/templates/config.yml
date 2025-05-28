@@ -1,0 +1,19 @@
+# MinitestRerun Configuration
+# See https://github.com/username/minitest-rerun for more information
+
+# Failure tracking
+track_failures: true
+failure_file: .minitest-failures.json
+clear_on_success: false
+
+# Test execution
+pattern: "test/**/*_test.rb"
+verbose: false
+color: auto
+
+# Rerun behavior
+max_reruns: 3
+rerun_sleep: 0.1
+
+# Rails specific
+rails_rake_task: "test"

@@ -1,0 +1,26 @@
+# frozen_string_literal: true
+
+require "rails/railtie"
+
+module MinitestRerun
+  class Railtie < Rails::Railtie
+    railtie_name :minitest_rerun
+
+    rake_tasks do
+      load "minitest_rerun/tasks/rerun.rake"
+    end
+
+    generators do
+      require "minitest_rerun/generators/install_generator"
+    end
+
+    config.before_configuration do
+      # Ensure our plugin is loaded in Rails test environment
+      if Rails.env.test?
+        # Add our lib path to load path if not already there
+        lib_path = File.expand_path("../../", __dir__)
+        $LOAD_PATH.unshift(lib_path) unless $LOAD_PATH.include?(lib_path)
+      end
+    end
+  end
+end
