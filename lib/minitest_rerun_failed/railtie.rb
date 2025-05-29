@@ -2,16 +2,16 @@
 
 require "rails/railtie"
 
-module MinitestRerun
+module MinitestRerunFailed
   class Railtie < Rails::Railtie
-    railtie_name :minitest_rerun
+    railtie_name :minitest_rerun_failed
 
     rake_tasks do
-      load "minitest_rerun/tasks/rerun.rake"
+      load "minitest_rerun_failed/tasks/rerun.rake"
     end
 
     generators do
-      require "minitest_rerun/generators/install_generator"
+      require "minitest_rerun_failed/generators/install_generator"
     end
 
     config.before_configuration do

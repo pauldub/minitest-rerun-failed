@@ -2,19 +2,19 @@
 
 require "rails/generators/base"
 
-module MinitestRerun
+module MinitestRerunFailed
   module Generators
     class InstallGenerator < Rails::Generators::Base
       source_root File.expand_path("templates", __dir__)
 
-      desc "Install minitest-rerun configuration files"
+      desc "Install minitest-rerun-failed configuration files"
 
       def copy_initializer
-        template "initializer.rb", "config/initializers/minitest_rerun.rb"
+        template "initializer.rb", "config/initializers/minitest_rerun_failed.rb"
       end
 
       def copy_config
-        template "config.yml", ".minitest-rerun.yml"
+        template "config.yml", ".minitest-rerun-failed.yml"
       end
 
       def show_readme

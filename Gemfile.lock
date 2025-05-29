@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    minitest-rerun (0.1.0)
+    minitest-rerun-failed (0.1.0)
       minitest (>= 5.0, < 6.0)
       thor (~> 1.0)
 
@@ -174,7 +174,7 @@ PLATFORMS
 DEPENDENCIES
   bundler
   debug
-  minitest-rerun!
+  minitest-rerun-failed!
   railties (>= 6.0)
   rake (~> 13.0)
   rubocop (~> 1.50)

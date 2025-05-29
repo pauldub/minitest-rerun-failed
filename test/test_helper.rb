@@ -3,7 +3,7 @@
 $LOAD_PATH.unshift File.expand_path("../lib", __dir__)
 
 require "minitest/autorun"
-require "minitest_rerun"
+require "minitest_rerun_failed"
 require "tmpdir"
 require "fileutils"
 
@@ -11,12 +11,12 @@ module Minitest
   class Test
     def setup
       # Create a temporary directory for each test
-      @temp_dir = Dir.mktmpdir("minitest_rerun_test")
+      @temp_dir = Dir.mktmpdir("minitest_rerun_failed_test")
       @original_dir = Dir.pwd
       Dir.chdir(@temp_dir)
 
       # Reset configuration for each test
-      MinitestRerun.reset_configuration!
+      MinitestRerunFailed.reset_configuration!
     end
 
     def teardown
@@ -33,15 +33,14 @@ module Minitest
 
     def create_sample_failure_data
       {
-        "abc123" => {
-          "id" => "abc123",
+        "SampleTest#test_sample_failure" => {
+          "id" => "SampleTest#test_sample_failure",
           "class" => "SampleTest",
           "method" => "test_sample_failure",
           "file" => "test/sample_test.rb",
           "line" => 10,
           "failure" => "Expected true, got false",
-          "timestamp" => Time.now.iso8601,
-          "checksum" => "abcd1234"
+          "timestamp" => Time.now.iso8601
         }
       }
     end

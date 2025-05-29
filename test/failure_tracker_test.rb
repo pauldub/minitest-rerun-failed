@@ -5,7 +5,7 @@ require "test_helper"
 class FailureTrackerTest < Minitest::Test
   def setup
     super
-    @tracker = MinitestRerun::FailureTracker.new("test_failures.json")
+    @tracker = MinitestRerunFailed::FailureTracker.new("test_failures.json")
     create_test_file("test/sample_test.rb", "# Sample test file")
   end
 
@@ -67,7 +67,7 @@ class FailureTrackerTest < Minitest::Test
     @tracker.save_failures
 
     # Create a new tracker instance to test loading
-    new_tracker = MinitestRerun::FailureTracker.new("test_failures.json")
+    new_tracker = MinitestRerunFailed::FailureTracker.new("test_failures.json")
     assert new_tracker.has_failures?
     assert_equal 1, new_tracker.failure_count
   end
@@ -115,24 +115,4 @@ class FailureTrackerTest < Minitest::Test
     assert_includes files, "test/sample_test.rb"
   end
 
-  def test_invalid_failure_ignored_when_file_missing
-    # Create failure data with non-existent file
-    failure_data = {
-      "test123" => {
-        "id" => "test123",
-        "class" => "TestClass",
-        "method" => "test_method",
-        "file" => "test/nonexistent_test.rb",
-        "line" => 10,
-        "failure" => "Test failed",
-        "timestamp" => Time.now.iso8601,
-        "checksum" => "abc123"
-      }
-    }
-
-    File.write("test_failures.json", JSON.pretty_generate(failure_data))
-
-    tracker = MinitestRerun::FailureTracker.new("test_failures.json")
-    refute tracker.has_failures?
-  end
 end

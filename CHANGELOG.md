@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2025-01-15
 
 ### Added
-- Initial release of minitest-rerun
+- Initial release of minitest-rerun-failed
 - Core failure tracking functionality with SHA256-based test IDs
 - CLI with Thor for running and managing test reruns
 - Minitest plugin architecture integration
@@ -24,19 +24,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for Ruby 2.7+ and Rails 6.0+
 
 ### CLI Commands
-- `minitest-rerun exec` - Run tests with failure tracking
-- `minitest-rerun rerun` - Rerun only failed tests
-- `minitest-rerun failed` - List currently failing tests
-- `minitest-rerun clear` - Clear failure history
-- `minitest-rerun config` - Display configuration
-- `minitest-rerun version` - Show version
+- `minitest-rerun-failed exec` - Run tests with failure tracking
+- `minitest-rerun-failed rerun` - Rerun only failed tests
+- `minitest-rerun-failed failed` - List currently failing tests
+- `minitest-rerun-failed clear` - Clear failure history
+- `minitest-rerun-failed config` - Display configuration
+- `minitest-rerun-failed version` - Show version
 
 ### Rails Integration
 - `rake test:rerun_track` - Run tests with tracking
 - `rake test:rerun` - Rerun failed tests
 - `rake test:rerun_failed` - List failing tests
 - `rake test:rerun_clear` - Clear failures
-- Generator: `rails generate minitest_rerun:install`
+- Generator: `rails generate minitest_rerun_failed:install`
 
-[Unreleased]: https://github.com/username/minitest-rerun/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/username/minitest-rerun/releases/tag/v0.1.0
+[Unreleased]: https://github.com/username/minitest-rerun-failed/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/username/minitest-rerun-failed/releases/tag/v0.1.0

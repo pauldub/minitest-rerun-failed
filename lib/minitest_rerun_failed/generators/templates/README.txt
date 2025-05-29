@@ -1,10 +1,10 @@
 ===============================================================================
 
-  MinitestRerun has been installed!
+  MinitestRerunFailed has been installed!
 
   Configuration files created:
-    - config/initializers/minitest_rerun.rb
-    - .minitest-rerun.yml
+    - config/initializers/minitest_rerun_failed.rb
+    - .minitest-rerun-failed.yml
 
   Available rake tasks:
     - rake test:rerun_track  # Run tests with failure tracking
@@ -13,10 +13,10 @@
     - rake test:rerun_clear  # Clear failure history
 
   CLI commands:
-    - minitest-rerun run     # Run tests with tracking
-    - minitest-rerun rerun   # Rerun failed tests
-    - minitest-rerun failed  # List failed tests
-    - minitest-rerun clear   # Clear failures
-    - minitest-rerun config  # Show configuration
+    - minitest-rerun-failed run     # Run tests with tracking
+    - minitest-rerun-failed rerun   # Rerun failed tests
+    - minitest-rerun-failed failed  # List failed tests
+    - minitest-rerun-failed clear   # Clear failures
+    - minitest-rerun-failed config  # Show configuration
 
 ===============================================================================

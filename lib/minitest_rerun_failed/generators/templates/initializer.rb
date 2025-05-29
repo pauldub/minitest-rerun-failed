@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# MinitestRerun configuration
-MinitestRerun.configure do |config|
+# MinitestRerunFailed configuration
+MinitestRerunFailed.configure do |config|
   # Track test failures automatically
   config.track_failures = true
 
