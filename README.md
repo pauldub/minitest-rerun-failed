@@ -33,31 +33,34 @@ For Rails projects, the gem automatically provides rake tasks.
 
 #### Run tests with failure tracking
 ```bash
-$ minitest-rerun exec
-$ minitest-rerun exec "test/models/**/*_test.rb"  # Custom pattern
+$ minitest-rerun-failed exec
+$ minitest-rerun-failed exec "test/models/**/*_test.rb"  # Custom pattern
 ```
 
 #### Rerun only failed tests
 ```bash
-$ minitest-rerun rerun
+$ minitest-rerun-failed rerun
 ```
 
 #### List currently failing tests
 ```bash
-$ minitest-rerun failed
+$ minitest-rerun-failed failed
 ```
 
 #### Clear failure history
 ```bash
-$ minitest-rerun clear
+$ minitest-rerun-failed clear
 ```
 
 ### Rails Integration
 
-If you're using Rails, you get additional rake tasks:
+The gem automatically integrates with Rails. When you run `rails test`, failures are automatically tracked.
+
+You also get additional rake tasks:
 
 ```bash
-$ rake test:rerun_track   # Run tests with failure tracking
+$ rails test              # Automatically tracks failures
+$ rake test:rerun_track   # Run tests with failure tracking  
 $ rake test:rerun         # Rerun failed tests
 $ rake test:rerun_failed  # List failing tests
 $ rake test:rerun_clear   # Clear failure history
@@ -69,7 +72,7 @@ Here's a typical development workflow:
 
 ```bash
 # 1. Run your test suite
-$ minitest-rerun exec
+$ minitest-rerun-failed exec
 
 # Tests run, some fail...
 
@@ -77,10 +80,10 @@ $ minitest-rerun exec
 $ vim test/models/user_test.rb
 
 # 3. Run only the tests that failed
-$ minitest-rerun rerun
+$ minitest-rerun-failed rerun
 
 # 4. Run the full suite to make sure nothing broke
-$ minitest-rerun exec
+$ minitest-rerun-failed exec
 ```
 
 ## Configuration

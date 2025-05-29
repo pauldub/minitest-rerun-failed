@@ -1,4 +1,4 @@
-# Example test file to demonstrate minitest-rerun functionality
+# Example test file to demonstrate minitest-rerun-failed functionality
 require "minitest/autorun"
 
 class ExampleTest < Minitest::Test

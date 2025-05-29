@@ -44,8 +44,8 @@ jobs:
 
     - name: Test CLI functionality
       run: |
-        bundle exec bin/minitest-rerun version
-        bundle exec bin/minitest-rerun config
+        bundle exec bin/minitest-rerun-failed --help
+        bundle exec bin/minitest-rerun-failed clear
 
   security:
     runs-on: ubuntu-latest

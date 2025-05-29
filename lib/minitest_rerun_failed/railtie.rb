@@ -22,5 +22,16 @@ module MinitestRerunFailed
         $LOAD_PATH.unshift(lib_path) unless $LOAD_PATH.include?(lib_path)
       end
     end
+
+    # Hook into Rails test runner automatically
+    config.after_initialize do
+      if Rails.env.test?
+        require_relative "rails_runner"
+        
+        # Replace Rails::TestRunner with our custom runner
+        Rails.send(:remove_const, :TestRunner) if defined?(Rails::TestRunner)
+        Rails.const_set(:TestRunner, MinitestRerunFailed::RailsRunner)
+      end
+    end
   end
 end

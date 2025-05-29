@@ -11,7 +11,7 @@ Layout/LineLength:
 Metrics/BlockLength:
   Exclude:
     - 'test/**/*'
-    - 'minitest-rerun.gemspec'
+    - 'minitest-rerun-failed.gemspec'
 
 Metrics/MethodLength:
   Max: 20

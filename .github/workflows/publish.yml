@@ -28,7 +28,7 @@ jobs:
       run: bundle exec rubocop
 
     - name: Build gem
-      run: gem build minitest-rerun.gemspec
+      run: gem build minitest-rerun-failed.gemspec
 
     - name: Publish to RubyGems
       run: |
